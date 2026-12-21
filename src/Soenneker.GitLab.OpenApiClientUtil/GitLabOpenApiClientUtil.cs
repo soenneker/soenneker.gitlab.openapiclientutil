@@ -14,6 +14,7 @@ namespace Soenneker.GitLab.OpenApiClientUtil;
 /// <inheritdoc cref="IGitLabOpenApiClientUtil" />
 public sealed class GitLabOpenApiClientUtil : IGitLabOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<GitLabOpenApiClient> _client;
 
     public GitLabOpenApiClientUtil(IGitLabOpenApiHttpClient httpClientUtil)
@@ -22,7 +23,7 @@ public sealed class GitLabOpenApiClientUtil : IGitLabOpenApiClientUtil
         {
             var clientProvider = (IGitLabOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new GitLabOpenApiClient(requestAdapter);
         });
