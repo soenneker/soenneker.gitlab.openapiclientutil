@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.GitLab.HttpClients" Version="11.0.240" />
-        <PackageReference Include="Soenneker.GitLab.OpenApiClient" Version="11.0.236" />
+        <PackageReference Include="Soenneker.GitLab.OpenApiClient" Version="11.0.239" />
     </ItemGroup>
 </Project>
